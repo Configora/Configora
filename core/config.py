@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import List
+from typing import List, Optional
 
 
 class Settings(BaseSettings):
@@ -23,6 +23,12 @@ class Settings(BaseSettings):
 
     # Language
     DEFAULT_LANGUAGE: str = "fa"
+
+    # PasarGuard Panel
+    PASARGUARD_BASE_URL: Optional[str] = None
+    PASARGUARD_USERNAME: Optional[str] = None
+    PASARGUARD_PASSWORD: Optional[str] = None
+    PASARGUARD_VERIFY_SSL: bool = True
 
     @property
     def admin_ids(self) -> List[int]:

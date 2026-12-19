@@ -2,6 +2,7 @@ from aiogram import Router
 from .user import start, shop, services, support, referral, test_account
 from .payment import card
 from .admin import payments as admin_payments
+from .admin import panel as admin_panel
 
 
 def setup_routers() -> Router:
@@ -20,5 +21,6 @@ def setup_routers() -> Router:
 
     # Admin
     router.include_router(admin_payments.router)
+    router.include_router(admin_panel.router)
 
     return router
