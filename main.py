@@ -1,7 +1,12 @@
 import asyncio
 import logging
-from core.database import init_db
+from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
+
 from core.config import settings
+from core.database import init_db
+from bot.handlers import setup_routers
 
 logging.basicConfig(
     level=logging.INFO,
@@ -12,16 +17,21 @@ logger = logging.getLogger("Configora")
 
 async def main():
     logger.info("Starting Configora...")
-    logger.info(f"Default language: {settings.DEFAULT_LANGUAGE}")
-    
+
     # Initialize database
     await init_db()
     logger.info("Database initialized.")
 
-    # TODO: Start Telegram bot
-    # TODO: Start Web admin panel
+    # Bot & Dispatcher
+    bot = Bot(
+        token=settings.BOT_TOKEN,
+        default=DefaultBotProperties(parse_mode=ParseMode.HTML)
+    )
+    dp = Dispatcher()
+    dp.include_router(setup_routers())
 
-    logger.info("Configora is ready (core only).")
+    logger.info("Bot is starting...")
+    await dp.start_polling(bot)
 
 
 if __name__ == "__main__":
