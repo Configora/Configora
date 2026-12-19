@@ -1,0 +1,1 @@
+# Configora Core Package
